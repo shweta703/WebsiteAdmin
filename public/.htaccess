@@ -1,0 +1,33 @@
+# Apache rules for Hostinger static hosting.
+# Upload the contents of the `out` folder into public_html.
+DirectoryIndex index.html
+Options -MultiViews -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Old gallery address from the previous site.
+  RewriteRule ^gallery-2/?$ /gallery/ [R=302,L]
+
+  # Real files and folders, including each page's index.html.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # /about -> /about/index.html when the folder exists.
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Content saved from the admin panel must show up straight away.
+  <FilesMatch "^content\.json$">
+    Header set Cache-Control "no-store, max-age=0"
+  </FilesMatch>
+</IfModule>

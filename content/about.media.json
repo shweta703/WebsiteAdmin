@@ -1,0 +1,279 @@
+{
+  "images": [
+    {
+      "src": "/images/about/who-we-are.webp",
+      "alt": "Children and teachers practising yoga together in a Maithree classroom.",
+      "objectPosition": "center 22%",
+      "width": 1024,
+      "height": 682,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAsAA4BaJbACdAECmxBNkmAA/tD8JLWo9N1j8arcOSLzv8FEo1pH9n4SjorFBHnMZrjdU82vf2RS7XI9AyKpEK3yWdGPdPmlbXMSMhtlkHBqaG7MW+gAAAA=",
+      "bytes": 127342
+    },
+    {
+      "src": "/images/about/parental-counselling.webp",
+      "alt": "A teacher seated with two children on yoga mats at Maithree.",
+      "objectPosition": "center 20%",
+      "width": 1024,
+      "height": 682,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAQCdASoQAAsAA4BaJZgCdABV5SAA/icWUpqHFeeyxyBwQrIT1+X/5GhWvBJ+xzWLldM8ht6M8/ReLquCcekMYHXKmmtBQTrPeNRB4dJeeBSfdadpI0eslOa3Z+8gsyGqpmW4AAA=",
+      "bytes": 133122
+    },
+    {
+      "src": "/images/about/about-1.webp",
+      "alt": "Three women at a table of handmade diyas, jewellery and folded textiles outside a Maithree centre.",
+      "objectPosition": "center 32%",
+      "width": 1600,
+      "height": 1067,
+      "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQAAsAA4BaJZgCdAYsj20Df+EAAP3CvzGYCaKoVkftbXgf0uMT6+OSN3Osqf0zugfO/Vsjh4zhDD23AH2j3XvljKIgcn4pmLfSIgWQ+4XvAa8OdSLMiBkIgG2xH0btTlRyAJ2Q+kAAAA==",
+      "bytes": 307168
+    },
+    {
+      "src": "/images/about/about-2.webp",
+      "alt": "People sewing and working at tables in a Maithree workshop with looms along the wall.",
+      "objectPosition": "28% 40%",
+      "width": 1600,
+      "height": 1068,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAQCdASoQAAsAA4BaJbACdADycqy2eAD+8hZS0dvSQE55+GDJcjJe5iWi9ZgyCWsivfUTylrq/P0OdLdeENwk+GUkfmbNB/bttSgTCFTJse8dalhAY8Xg+MZrW5UcjcAAAA==",
+      "bytes": 225858
+    },
+    {
+      "src": "/images/program/special-education.webp",
+      "alt": "Learners writing on worksheets at a blue table during a Maithree class.",
+      "objectPosition": "center 35%",
+      "width": 370,
+      "height": 257,
+      "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQAgCdASoQAAsAA4BaJbACdAYq/wfIfC+mzHIJAAD+aq1aOjT5p6PeYbzefMPJ761Xc+r9lh17hQmP+HR8LZb7uLVd1PXMy+RjeLr/tyB84RIZnRaInB/x6aR4rTgDaZCubjyg19GOiSrD87Hgjf2VGJyEq0tM1lk7GoAA",
+      "bytes": 24702
+    },
+    {
+      "src": "/images/program/vocational-weaving.webp",
+      "alt": "Two people working at a large green loom in a Maithree weaving workshop.",
+      "objectPosition": "center 40%",
+      "width": 770,
+      "height": 434,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAA4BaJZgCdAEQPZ3QdAIAAP5EJXkE6WVWs8bzdqE5H+bPqLts1uVEz3BKc9dAtlMxjHL7EZOr4CzzwqwGE5toOaHNeS2gAA==",
+      "bytes": 94472
+    },
+    {
+      "src": "/images/program/residential-home.webp",
+      "alt": "A Maithree group home with a garden and a swing in front.",
+      "objectPosition": "center 45%",
+      "width": 770,
+      "height": 434,
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAkAA4BaJbACdAEOANs6EgAA/u46rfHR5ed+NK9VOL1+2v5xhbp2DVoAVMR920vaZ7wHentdN0+kTSuRaN0q7IdPiWUtjU3o2uQxTQMMAA==",
+      "bytes": 138926
+    },
+    {
+      "src": "/images/aakruti/brand-story.webp",
+      "alt": "An artisan working coloured yarn on a wooden handloom outdoors.",
+      "objectPosition": "22% 28%",
+      "width": 1080,
+      "height": 1080,
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwAgCdASoQABAAA4BaJbACdAYtfWnYiZPJdnRAAP7sEs+P4BJEFv7dcuMhS50g0sYFnuBn09AR4GyniW4LKAAs661dODjYUYWCh3xmkpbOfbZRzXKotO4HO9l+bIokmnB71uY+xwPSzsPhrDtnfMQVBGCcXilIOPMK2NfisAdjFqXiCgA=",
+      "bytes": 198542
+    }
+  ],
+  "partners": [
+    {
+      "src": "/images/partners/6.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/7.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/8.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/9.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/10.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/11.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/12.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/13.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/14.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/15.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/16.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/18.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/20.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/21.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/22.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/23.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/24.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/25.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/26.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/17.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/19.png",
+      "alt": "Maithree partner logo",
+      "width": 880,
+      "height": 880
+    },
+    {
+      "src": "/images/partners/Arche-Maithree.png",
+      "alt": "Arche",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "src": "/images/partners/Chola-Maithree.png",
+      "alt": "Chola",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "src": "/images/partners/TechM-logo.png",
+      "alt": "TechM",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "src": "/images/partners/Black-and-White-Circle-Global-Tech-Logo-512-x-512-px.png",
+      "alt": "Maithree partner logo",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "src": "/images/partners/Black-and-White-Circle-Global-Tech-Logo-512-x-512-px-1.png",
+      "alt": "Maithree partner logo",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "src": "/images/partners/PIP-Logo-e1775129963746.png",
+      "alt": "PIP",
+      "width": 880,
+      "height": 649
+    },
+    {
+      "src": "/images/partners/2026-18.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/images/partners/2026-20.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/images/partners/2026-21.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/images/partners/2026-22.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/images/partners/2026-23.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "src": "/images/partners/2026-24.png",
+      "alt": "Maithree partner logo",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "skipped": [
+    "Maithree-Logo.png (Maithree's own logo)"
+  ]
+}

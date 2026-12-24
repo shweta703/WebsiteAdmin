@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: theme("colors.deep");
+  background: theme("colors.white");
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), Poppins, sans-serif;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid theme("colors.logo-blue-light");
+  outline-offset: 3px;
+}
+
+.marquee-bar:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Homepage hero: dissolve the landscape video into the cream page. */
+.hero-section {
+  min-height: min(80vh, calc(100vh - 6.5rem));
+}
+
+/* Separate from Framer Motion's transform so vertical centering sticks. */
+@media (min-width: 768px) {
+  .hero-video-shell {
+    translate: 0 -50%;
+  }
+}
+
+.hero-video-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 30%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #000 9%);
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 30%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to left, transparent 0%, #000 9%);
+  mask-size: 100% 100%, 100% 100%, 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect, intersect;
+}
+
+@media (max-width: 767px) {
+  .hero-video-blend {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-composite: add;
+  }
+}
+
+/* Shared vertical rhythm. Mobile py-10, tablet py-12, desktop py-14. */
+.section-y {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Page headers sit closer to the marquee. */
+.page-header {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Gap under a heading and its intro, before the content. */
+.section-head {
+  margin-bottom: 1.5rem;
+}
+
+.anchor-offset {
+  /* Header (~4–5rem) + marquee (~2.5rem), with a little spare. */
+  scroll-margin-top: 9rem;
+}
+
+@media (min-width: 768px) {
+  .section-y {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-header {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-y {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .gradient-text {
+    background: none !important;
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText !important;
+  }
+}

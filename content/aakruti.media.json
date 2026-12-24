@@ -1,0 +1,135 @@
+[
+  {
+    "name": "brand-story",
+    "original": "1080x1080",
+    "final": "1080x1080",
+    "bytes": 198542,
+    "quality": 90,
+    "hd": {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 223672
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwAgCdASoQABAAA4BaJbACdAYtfWnYiZPJdnRAAP7sEs+P4BJEFv7dcuMhS50g0sYFnuBn09AR4GyniW4LKAAs661dODjYUYWCh3xmkpbOfbZRzXKotO4HO9l+bIokmnB71uY+xwPSzsPhrDtnfMQVBGCcXilIOPMK2NfisAdjFqXiCgA="
+  },
+  {
+    "name": "weaving-stripes",
+    "original": "1080x1080",
+    "final": "1080x1080",
+    "bytes": 170990,
+    "quality": 90,
+    "hd": {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 188660
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAgCdASoQABAAA4BaJZAC7AYtzzpfXh2hMAD+90DUEtv0JN+PayAiDnSdJ9V3J6lBC/XWigXAlHtASrRS8uG5pPedoUetyDoOiQ8KbRmmZdEbeJq2ylkUVxd9Rf6+6M2lXmaRGHV9EWoWOAkgbogqXe5mWz3FZ2AAAA=="
+  },
+  {
+    "name": "hand-finishing",
+    "original": "1080x1080",
+    "final": "1080x1080",
+    "bytes": 91750,
+    "quality": 90,
+    "hd": {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 106280
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAgCdASoQABAAA4BaJagCdH8AgoCJeahwOeIAAP6vnzFI/PcRIyf3GbUCO2hvwUf78l/R7aXOBeOC6w0BDW21oDnTEwUVUovGQjEBBBU5GgflNKru314y21fz8movKYpdhhJq7GCknYAA"
+  },
+  {
+    "name": "loom-together",
+    "original": "1080x1080",
+    "final": "1080x1080",
+    "bytes": 164004,
+    "quality": 90,
+    "hd": {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 191836
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoQABAAA4BaJbACdAEVuXCTU3af8YAA/uTRiaH9gZdnnFVHIlFvIXyVs1hpS5t4V6s2eMnl0YvwT0X+YGA/MHLzn3XlaOAWFMxKE3n7W+9y39L/sJktXdWVWMAYAA=="
+  },
+  {
+    "name": "diya",
+    "original": "524x521",
+    "final": "524x521",
+    "bytes": 89798,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAgCdASoQABAAA4BaJbACdLoAfhyRF5OaYQk5yJ1gAP0iASQy0uosW4GlZRmUl3Omidvbbr/GNlN5jz18p/LXAXM1DsiCoYY0MqRarexL5gmcnxeuWtzWpSknT+fq4T+ko05MsEMn67P9BXK2tPM/Wm9cctNFZxFmQAAA"
+  },
+  {
+    "name": "napkins",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 119358,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQABAAA4BaJbACdAYrdkj/jY0uEAD+8EpTqAcd9wwmb8WU/+ZedJZcXX9GhN7EwRWve+fBd2rKYfVaYAGqhc6pA1Mb/3HNvEU/PMRu2FKnIqnrhcAAAA=="
+  },
+  {
+    "name": "sambrani",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 150360,
+    "quality": 100,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQAgCdASoQABAAA4BaJbACdAYvXbWJSTzajkAA/vig8B1WFCc257WMHhVJKlOnsshfrX8Bi7owLtrXNEonWwNdbDbnznSe228eQ0i1dkTT+/7FFgQTPIajHx3iaDUr0Q9wdHdzJGd9D3knSLpomvhKXJ02QFv9Oxc30eFhzzccpi8ApH+3vV80GrVKzlXoa3xCAAAA"
+  },
+  {
+    "name": "car-seat-cover",
+    "original": "528x524",
+    "final": "528x524",
+    "bytes": 64722,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQABAAA4BaJagC7AD2BBy0apvNAADydABUuZpwhDaqiC+f0aymqV+eg7oTODkUtKYPD8R0C3FLtQE8NqaJN05AZn9q0CcDge0XgbdiYsPe4UMPYO/SqlqvcGvDyxRC5pXPassdgAA="
+  },
+  {
+    "name": "masks",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 86224,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAgCdASoQABAAA4BaJbACdAYtfzGfuE91WpQAAP7E/LznTz7S9YucxCegpJ7denFftlkYzyUvBv4jDs/gKGkasIPIi+9Ya7dh4Kun7WmZ8IA6sYzKpNYEe9di1HLeTIYvGpVXAAA="
+  },
+  {
+    "name": "tote-bag",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 64620,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQABAAA4BaJbACdAEUisH7baYoAP7qhoSxZlkmwYq+AJEVuA79bLmueL98doLOYSEhF/uaSZ5EyfaLbga/2E1TwJQZ2PPdAAA="
+  },
+  {
+    "name": "goosefoot",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 38746,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQABAAA4BaJZgCsAEPyZ9c4D9AAP70/eT9n+FTUENTSQVOmzTkImOBhyn4V90ZxHsGjByn/eKL5xJPVnE5D0FxRrI5jLf+TfCcAAAA"
+  },
+  {
+    "name": "burle-max",
+    "original": "600x600",
+    "final": "600x600",
+    "bytes": 44648,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQABAAA4BaJZgCsADJgKgG1XgA/vTg3SJUNpuxneS6AbJDl2lPgYVg2W9HXlb8t9zV2wJR4rrAeewFljFz3+wl1IuGFZW7Kkbxi4kbIbwzkPgA"
+  },
+  {
+    "name": "jute-bag",
+    "original": "532x525",
+    "final": "532x525",
+    "bytes": 72096,
+    "quality": 90,
+    "hd": null,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQABAAA4BaJbACdAEO9cJRuWb+AP7oTsbefFVntBItOacJbQ877Q5DL8O9A9dpX6LTC/q2odQ/aJzdvXpOHfTOmveKkC5zE8/gP+cThRWeerioAAA="
+  }
+]

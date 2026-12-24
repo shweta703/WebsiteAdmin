@@ -1,0 +1,128 @@
+[
+  {
+    "src": "/images/program/special-education.webp",
+    "objectPosition": "center 35%",
+    "width": 370,
+    "height": 257,
+    "bytes": 24702,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQAgCdASoQAAsAA4BaJbACdAYq/wfIfC+mzHIJAAD+aq1aOjT5p6PeYbzefMPJ761Xc+r9lh17hQmP+HR8LZb7uLVd1PXMy+RjeLr/tyB84RIZnRaInB/x6aR4rTgDaZCubjyg19GOiSrD87Hgjf2VGJyEq0tM1lk7GoAA"
+  },
+  {
+    "src": "/images/program/functional-training.webp",
+    "objectPosition": "68% 42%",
+    "width": 770,
+    "height": 434,
+    "bytes": 105088,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAQCdASoQAAkAA4BaJagCsH8AEDQlvQAA/u2zrnSGiduvFhdFCANidkazfxrdx3OddFmOzr/ZPs9jOB6mU0uV3S5ZmKYby1e2U/+zCHwXBH9tlsquKfOvAV7VKHHhMs2lloG9h6UtZIJJ/kzX+MAA"
+  },
+  {
+    "src": "/images/program/functional-academics.webp",
+    "objectPosition": "center 28%",
+    "width": 350,
+    "height": 350,
+    "bytes": 32684,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQAgCdASoQABAAA4BaJaAC7AYq/wn3r1KI9wAA/vfwnLbJlXPhHuMrJLz+CoQgRYyrYqu/WmMSBfxPrZZ77vZS+PGe5KIC4ASj5s9ERBXXVyqOYKD+2SdcZeiu21tWA75vyAE6ThzTfGXJOp2k0lgGL5oy3IqyTZHkFgHKYsdg4ndfiYAAAA=="
+  },
+  {
+    "src": "/images/program/integrated-therapeutics.webp",
+    "objectPosition": "center 42%",
+    "width": 663,
+    "height": 544,
+    "bytes": 97438,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQAA0AA4BaJZgCdAYtLin3Q7s6gAD5cNlQaP1YagfR3B5E7uTyahgKcjzK358S4vejONrc8KRo5XODh5pry1IYb/npyoo+7TqR2laY1tcR0oMXy8wZ/sfmPh3WcneB9V4zG3S2yd+n0UCNiawAAA=="
+  },
+  {
+    "src": "/images/program/co-curricular.webp",
+    "objectPosition": "center 32%",
+    "width": 534,
+    "height": 534,
+    "bytes": 48500,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAgCdASoQABAAA4BaJbACdAYrdbPuH9FDIt/UAAD+8aiOzYgXqOk3mgE7+sY+hPjXZ8Ew/U7y7k8RgQIBZf23c3c/5NjLUiqp0KbxYkf9piwlke6bYUwKAn6aOtAreRmfXf0iAx8bEc2ePnw+imhicXL6abeLK36gtu4ZBbfu1OuuzJZuAA=="
+  },
+  {
+    "src": "/images/program/vocational-weaving.webp",
+    "objectPosition": "center 40%",
+    "width": 770,
+    "height": 434,
+    "bytes": 94472,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAA4BaJZgCdAEQPZ3QdAIAAP5EJXkE6WVWs8bzdqE5H+bPqLts1uVEz3BKc9dAtlMxjHL7EZOr4CzzwqwGE5toOaHNeS2gAA=="
+  },
+  {
+    "src": "/images/program/vocational-assembly.webp",
+    "objectPosition": "center 38%",
+    "width": 370,
+    "height": 257,
+    "bytes": 38348,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJaACdAEO6//wlY4AAP6RqRs/NFUDYkpDQmHnTBfajEUC2jbn0bRrvmVDHMvdf8uli+/rRyGzJAlL9ttyqXFL46Q9/TvbNHYpUMxg9N3JrTgA"
+  },
+  {
+    "src": "/images/program/vocational-sewing.webp",
+    "objectPosition": "center 30%",
+    "width": 350,
+    "height": 420,
+    "bytes": 33018,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoQABMAPu1iqU2ppaOiMAgBMB2JbACdMoADTq+W8kWMmufS3PAAAP23p0FgeI+1iWIMq9gulytQBwbwkHgR4Lxayj9OtgCcTpGSPW0/WJgsOQwWeJPXciBvMofCEQ4kecx4IWShWTC6G27GFMZjTacczoSD633eVfvqVa5ymG3gCt0FeoddApX+/0FBOc27H38AAAAA"
+  },
+  {
+    "src": "/images/program/employment-tailoring.webp",
+    "objectPosition": "center 30%",
+    "width": 469,
+    "height": 508,
+    "bytes": 83754,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBACdASoQABEAPu1iqU2ppaOiMAgBMB2JagCdMoAlshic6u8Mhx5bAAD897d/54kZd1ikpI4gmYnrEN+SOBfaatGuzExTtR6HJPEcdzvROjcBcjXlVg1mcLsGdhAyLHrgz0RB4uRPsfR7exYrZ2wHyV5bZBg5gVMojJa9gYcgszSb1l/8JGEdWefCgyp+eHH+m9T+m+SmUn+DDmmUn+DOkAA="
+  },
+  {
+    "src": "/images/program/employment-workshop.webp",
+    "objectPosition": "center 38%",
+    "width": 663,
+    "height": 544,
+    "bytes": 80658,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQAA0AA4BaJagCdAdwBU9IDhBpQAD92m6dyWHbCpWzi69xD9k/tWXVms/5lIIfn39+l/dRiMQmfaWWtdztxENmbNsefPBVJ4R/g1J3ETrfcVwsbzONtR7nX9508kDIYLMg+3ommTSLtdxtVxsAAA=="
+  },
+  {
+    "src": "/images/program/employment-weaving.webp",
+    "objectPosition": "center 22%",
+    "width": 663,
+    "height": 544,
+    "bytes": 113202,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAA0AA4BaJaACdAEXaggxtvAAAP7zfyT/GwKy/cIyHZ+Lzo4BAP11UZKGnzqc+6TtrM9RGpAtdWHUC+4OAuz8oZfDeKfn0vwAmRaAJfnUWw2TXhSKwxRIAAA="
+  },
+  {
+    "src": "/images/program/residential-garden.webp",
+    "objectPosition": "center 42%",
+    "width": 350,
+    "height": 350,
+    "bytes": 71180,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQABAAA4BaJbACdBagR+BXKu6zSsAA/okkloxkTpUFcF9Sz9B9r2SJG0J8ZZCjyJYftVMCo7fD8EeovtM6ccoulqCTEhzl3naMqRfo7UbC5gTY6BFTZOv9h+ygHoGw83fl9e9hgAA="
+  },
+  {
+    "src": "/images/program/residential-home.webp",
+    "objectPosition": "center 45%",
+    "width": 770,
+    "height": 434,
+    "bytes": 138926,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAkAA4BaJbACdAEOANs6EgAA/u46rfHR5ed+NK9VOL1+2v5xhbp2DVoAVMR920vaZ7wHentdN0+kTSuRaN0q7IdPiWUtjU3o2uQxTQMMAA=="
+  },
+  {
+    "src": "/images/program/residential-activity.webp",
+    "objectPosition": "center 36%",
+    "width": 350,
+    "height": 420,
+    "bytes": 48506,
+    "quality": 90,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdABQ7Btij6AD+vGgK/BbmGVW067UyUtOHogu5eGA3B0tSkiW/XNhrbVP4vTxlqMrkZqIiarwqyMwie/DkZPVXWTUFQifFOJ8AAAA="
+  }
+]

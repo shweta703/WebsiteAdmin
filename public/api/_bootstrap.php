@@ -1,0 +1,197 @@
+<?php
+/**
+ * Shared setup for the admin API: paths, session, JSON replies, auth and CSRF checks.
+ * Blocked from the web by api/.htaccess; every endpoint includes it first.
+ */
+if (get_included_files()[0] === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+$CONFIG = require __DIR__ . '/_config.php';
+
+define('SITE_ROOT', dirname(__DIR__));
+define('PRIVATE_DIR', __DIR__ . '/private');
+define('BACKUP_DIR', PRIVATE_DIR . '/backups');
+define('DATA_DIR', SITE_ROOT . '/data');
+define('CONTENT_FILE', DATA_DIR . '/content.json');
+define('UPLOAD_DIR', SITE_ROOT . '/uploads');
+define('ADMIN_FILE', PRIVATE_DIR . '/admin.json');
+define('ATTEMPTS_FILE', PRIVATE_DIR . '/login-attempts.json');
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header('X-Robots-Tag: noindex, nofollow');
+
+function reply(array $body, int $status = 200): void
+{
+    http_response_code($status);
+    echo json_encode($body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function fail(string $message, int $status = 400): void
+{
+    reply(['ok' => false, 'error' => $message], $status);
+}
+
+function require_method(string $method): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== $method) {
+        fail('Method not allowed.', 405);
+    }
+}
+
+function read_json_body(int $maxBytes = 1048576): array
+{
+    $raw = file_get_contents('php://input', false, null, 0, $maxBytes + 1);
+    if ($raw === false || strlen($raw) > $maxBytes) {
+        fail('Request is too large.', 413);
+    }
+    $data = json_decode($raw, true);
+    if (!is_array($data)) {
+        fail('Request body must be JSON.');
+    }
+    return $data;
+}
+
+function ensure_dir(string $dir): void
+{
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+        fail('The server could not create a folder. Check folder permissions in public_html.', 500);
+    }
+}
+
+/** Write via a temp file and rename so a half-written file is never served. */
+function write_file_atomic(string $path, string $contents): void
+{
+    ensure_dir(dirname($path));
+    $tmp = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    if (file_put_contents($tmp, $contents, LOCK_EX) === false || !rename($tmp, $path)) {
+        @unlink($tmp);
+        fail('The server could not save the file. Check folder permissions in public_html.', 500);
+    }
+}
+
+function read_json_file(string $path, $fallback)
+{
+    if (!is_file($path)) {
+        return $fallback;
+    }
+    $data = json_decode((string) file_get_contents($path), true);
+    return $data === null ? $fallback : $data;
+}
+
+function protect_private_dir(): void
+{
+    ensure_dir(PRIVATE_DIR);
+    $rules = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n";
+    if (!is_file(PRIVATE_DIR . '/.htaccess')) {
+        file_put_contents(PRIVATE_DIR . '/.htaccess', $rules);
+    }
+}
+
+function is_https(): bool
+{
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        || ((int) ($_SERVER['SERVER_PORT'] ?? 0) === 443);
+}
+
+function start_admin_session(): void
+{
+    global $CONFIG;
+    session_name('MAITHREE_ADMIN');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => is_https(),
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+
+    $now = time();
+    if (!empty($_SESSION['user']) && ($now - ($_SESSION['last_seen'] ?? 0)) > $CONFIG['session_idle_seconds']) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+    $_SESSION['last_seen'] = $now;
+
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+}
+
+function is_logged_in(): bool
+{
+    return !empty($_SESSION['user']);
+}
+
+function require_login(): void
+{
+    if (!is_logged_in()) {
+        fail('Please log in again.', 401);
+    }
+}
+
+/** POST requests must carry the session token, and come from this site. */
+function require_csrf(): void
+{
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url('http://' . $host, PHP_URL_HOST)) {
+        fail('Request came from another site.', 403);
+    }
+    $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if (!is_string($token) || !hash_equals($_SESSION['csrf'] ?? '', $token)) {
+        fail('Your session has expired. Reload the page and try again.', 403);
+    }
+}
+
+function admin_record(): array
+{
+    global $CONFIG;
+    $saved = read_json_file(ADMIN_FILE, null);
+    if (is_array($saved) && !empty($saved['password_hash'])) {
+        return [
+            'username' => $saved['username'] ?? $CONFIG['username'],
+            'hash' => $saved['password_hash'],
+            'initial' => false,
+        ];
+    }
+    return ['username' => $CONFIG['username'], 'hash' => $CONFIG['initial_password_hash'], 'initial' => true];
+}
+
+function verify_password(string $password, string $hash): bool
+{
+    if (strpos($hash, 'pbkdf2_sha256$') === 0) {
+        $parts = explode('$', $hash);
+        if (count($parts) !== 4) {
+            return false;
+        }
+        [, $iterations, $salt, $expected] = $parts;
+        $actual = hash_pbkdf2('sha256', $password, $salt, (int) $iterations, strlen($expected));
+        return hash_equals($expected, $actual);
+    }
+    return password_verify($password, $hash);
+}
+
+function session_payload(): array
+{
+    $record = admin_record();
+    return [
+        'ok' => true,
+        'authenticated' => is_logged_in(),
+        'username' => is_logged_in() ? $_SESSION['user'] : null,
+        'csrf' => $_SESSION['csrf'],
+        'mustChangePassword' => is_logged_in() && $record['initial'],
+    ];
+}
+
+function client_key(): string
+{
+    return hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
