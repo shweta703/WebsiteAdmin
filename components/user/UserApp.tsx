@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, ImagePlus, KeyRound, Loader2, LogOut } from "lucide-react";
+import { Camera, KeyRound, Loader2, LogOut } from "lucide-react";
 import { ApiError } from "@/lib/adminApi";
+import { capturePhotoPlace, formatPhotoLocation, formatPhotoWhen } from "@/lib/photoCapture";
 import { userApi, type UserPhoto, type UserSession } from "@/lib/userApi";
 
 const inputClass =
@@ -30,8 +31,9 @@ export function UserApp() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const cameraRef = useRef<HTMLInputElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const loadPhotos = useCallback(async () => {
     const data = await userApi.photos();
@@ -51,22 +53,75 @@ export function UserApp() {
       });
   }, [loadPhotos]);
 
-  async function submitFile(file: File | undefined) {
-    if (!file) return;
+  function stopCamera() {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    if (videoRef.current) videoRef.current.srcObject = null;
+    setCameraOpen(false);
+  }
+
+  useEffect(() => () => stopCamera(), []);
+
+  async function openCamera() {
+    setError(null);
+    setMessage(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError("This browser cannot open the camera. Use a phone or a computer with a camera.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraOpen(true);
+    } catch {
+      setError("Allow camera access so a live photograph can be taken. Gallery photos cannot be sent.");
+    }
+  }
+
+  useEffect(() => {
+    if (!cameraOpen || !videoRef.current || !streamRef.current) return;
+    videoRef.current.srcObject = streamRef.current;
+    void videoRef.current.play();
+  }, [cameraOpen]);
+
+  async function takeLivePhoto() {
+    const video = videoRef.current;
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
+      setError("The camera is not ready yet. Please try again.");
+      return;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      setError("The photograph could not be captured.");
+      return;
+    }
+    context.drawImage(video, 0, 0);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+    if (!blob) {
+      setError("The photograph could not be captured.");
+      return;
+    }
+    const file = new File([blob], "live-photo.jpg", { type: "image/jpeg" });
+    stopCamera();
     setBusy(true);
     setError(null);
     setMessage(null);
     try {
-      await userApi.submit(file, caption);
+      const place = await capturePhotoPlace();
+      await userApi.submit({ file, caption, ...place });
       setCaption("");
-      setMessage("Photograph sent. An admin will review it before it appears on Live Impact.");
+      setMessage("Photos sent for approval.");
       await loadPhotos();
     } catch (err) {
       setError(errorText(err));
     } finally {
       setBusy(false);
-      if (cameraRef.current) cameraRef.current.value = "";
-      if (fileRef.current) fileRef.current.value = "";
     }
   }
 
@@ -120,7 +175,7 @@ export function UserApp() {
         <section className="rounded-2xl bg-white p-5 shadow-soft">
           <h1 className="font-heading text-2xl font-bold">Share a live photograph</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Take a photo now, or choose one from this device. It stays private until an admin approves it. Then it appears on the Live Impact page.
+            Take a live photograph with the camera. Gallery photos cannot be sent. The date, time and location are saved with it. It stays private until an admin approves it. Then it appears on the Live Impact page.
           </p>
           <label className="mt-4 block text-sm font-semibold">
             Caption (optional)
@@ -132,31 +187,27 @@ export function UserApp() {
               placeholder="What is happening in this photograph?"
             />
           </label>
-          <input
-            ref={cameraRef}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            className="hidden"
-            onChange={(event) => submitFile(event.target.files?.[0])}
-          />
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-            className="hidden"
-            onChange={(event) => submitFile(event.target.files?.[0])}
-          />
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" disabled={busy} className={primaryButton} onClick={() => cameraRef.current?.click()}>
-              {busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Camera aria-hidden="true" className="h-4 w-4" />}
-              Take a photo
-            </button>
-            <button type="button" disabled={busy} className={secondaryButton} onClick={() => fileRef.current?.click()}>
-              <ImagePlus aria-hidden="true" className="h-4 w-4" />
-              Choose from device
-            </button>
-          </div>
+          {cameraOpen ? (
+            <div className="mt-4 space-y-3">
+              <video ref={videoRef} className="aspect-video w-full rounded-xl bg-black object-cover" playsInline muted autoPlay />
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={busy} className={primaryButton} onClick={() => void takeLivePhoto()}>
+                  {busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Camera aria-hidden="true" className="h-4 w-4" />}
+                  {busy ? "Sending photo for approval…" : "Take photo and send for approval"}
+                </button>
+                <button type="button" disabled={busy} className={secondaryButton} onClick={stopCamera}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-4">
+              <button type="button" disabled={busy} className={primaryButton} onClick={() => void openCamera()}>
+                {busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Camera aria-hidden="true" className="h-4 w-4" />}
+                {busy ? "Sending photo for approval…" : "Open camera"}
+              </button>
+            </div>
+          )}
           {message ? <p className="mt-3 rounded-lg bg-mint px-3 py-2 text-sm text-teal">{message}</p> : null}
           {error ? <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
         </section>
@@ -173,6 +224,8 @@ export function UserApp() {
                   <img src={photo.preview} alt="" className="aspect-video w-full object-cover" />
                   <div className="space-y-1 p-3">
                     <p className="text-sm font-semibold">{statusLabel(photo.status)}</p>
+                    <p className="text-xs text-slate-500">{formatPhotoWhen(photo.capturedAt ?? photo.submittedAt)}</p>
+                    <p className="text-xs text-slate-500">{formatPhotoLocation(photo.latitude, photo.longitude)}</p>
                     {photo.caption ? <p className="text-sm text-slate-600">{photo.caption}</p> : null}
                     {photo.status === "rejected" && photo.reason ? (
                       <p className="text-sm text-red-700">{photo.reason}</p>

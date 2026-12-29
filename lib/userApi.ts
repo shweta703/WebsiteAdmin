@@ -8,7 +8,14 @@ export type UserSession = {
   mustChangePassword: boolean;
 };
 
-export type UserPhoto = {
+export type PhotoCapture = {
+  capturedAt: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  accuracy: number | null;
+};
+
+export type UserPhoto = PhotoCapture & {
   id: string;
   caption: string;
   status: "pending" | "approved" | "rejected";
@@ -25,6 +32,16 @@ export type LivePhoto = {
   caption: string;
   alt: string;
   approvedAt: string | null;
+  capturedAt: string | null;
+};
+
+export type PhotoUpload = {
+  file: File;
+  caption: string;
+  capturedAt: string;
+  latitude: number;
+  longitude: number;
+  accuracy: number | null;
 };
 
 const NO_PHP_MESSAGE =
@@ -74,10 +91,14 @@ export const userApi = {
   changePassword: (currentPassword: string, newPassword: string) =>
     post<UserSession>("user-password.php", { currentPassword, newPassword }),
   photos: () => request<{ items: UserPhoto[] }>("user-photos.php"),
-  submit: (file: File, caption: string) => {
+  submit: (upload: PhotoUpload) => {
     const body = new FormData();
-    body.append("file", file);
-    body.append("caption", caption);
+    body.append("file", upload.file);
+    body.append("caption", upload.caption);
+    body.append("capturedAt", upload.capturedAt);
+    body.append("latitude", String(upload.latitude));
+    body.append("longitude", String(upload.longitude));
+    if (upload.accuracy !== null) body.append("accuracy", String(upload.accuracy));
     return request<{ id: string }>("user-photos.php", { method: "POST", body });
   },
 };

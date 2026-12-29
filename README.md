@@ -72,7 +72,7 @@ After five wrong passwords from the same address, login is locked for 15 minutes
 
 ## Live Impact photos
 
-Staff and volunteers log in at `/user/` (for example `https://maithree.org/user/`). They can take a photo or choose one from the device. The photo stays private until an admin opens **Live Impact photos** in `/admin/` and approves it. Approved photos appear on `/live-impact/`, which is linked from the website header.
+Staff and volunteers log in at `/user/` (for example `https://maithree.org/user/`). They press **Open camera** and take a live photograph. Gallery photos cannot be sent. The date, time and location are saved with the photograph. It stays private until an admin opens **Live Impact photos** in `/admin/`, edits the caption if needed, and approves it. After the photograph is sent, the page says **Photos sent for approval**. Approved photos appear on `/live-impact/`, which is linked from the website header. The browser must be allowed to use the camera and location.
 
 The starting contributor login is username `user`. The starting password was handed over separately. After the first login, the contributor is asked to choose a new password. The admin can add more contributor logins, reset a password, or remove a login from **Contributor logins** in the admin panel.
 

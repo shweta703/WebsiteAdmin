@@ -15,14 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         if (($item['userId'] ?? '') !== $user['id']) {
             continue;
         }
-        $mine[] = [
+        $mine[] = array_merge([
             'id' => $item['id'],
             'caption' => $item['caption'] ?? '',
             'status' => $item['status'],
             'reason' => $item['reason'] ?? '',
             'submittedAt' => $item['submittedAt'] ?? null,
             'preview' => '/api/live-preview.php?id=' . rawurlencode((string) $item['id']),
-        ];
+        ], photo_capture_fields($item));
     }
     usort($mine, function ($a, $b) {
         return strcmp((string) ($b['submittedAt'] ?? ''), (string) ($a['submittedAt'] ?? ''));
@@ -65,6 +65,10 @@ if ($size === false) {
 }
 
 $caption = clean_caption((string) ($_POST['caption'] ?? ''));
+$capturedAt = clean_captured_at($_POST['capturedAt'] ?? '');
+$latitude = clean_coordinate($_POST['latitude'] ?? null, -90, 90, 'where it was taken');
+$longitude = clean_coordinate($_POST['longitude'] ?? null, -180, 180, 'where it was taken');
+$accuracy = clean_accuracy($_POST['accuracy'] ?? null);
 $id = bin2hex(random_bytes(8));
 $ext = $allowed[$mime];
 ensure_dir(PENDING_DIR);
@@ -85,6 +89,10 @@ $items[] = [
     'width' => $size[0],
     'height' => $size[1],
     'submittedAt' => gmdate('c'),
+    'capturedAt' => $capturedAt,
+    'latitude' => $latitude,
+    'longitude' => $longitude,
+    'accuracy' => $accuracy,
     'approvedAt' => null,
     'reason' => '',
 ];

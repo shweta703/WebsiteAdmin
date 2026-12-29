@@ -16,6 +16,7 @@ foreach (live_items() as $item) {
         'caption' => $item['caption'] ?? '',
         'alt' => ($item['caption'] ?? '') !== '' ? $item['caption'] : 'A photograph from a Maithree centre.',
         'approvedAt' => $item['approvedAt'] ?? null,
+        'capturedAt' => $item['capturedAt'] ?? $item['submittedAt'] ?? null,
     ];
 }
 usort($items, function ($a, $b) {

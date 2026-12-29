@@ -325,6 +325,7 @@ function publish_approved_live(array $items): void
             'caption' => $item['caption'] ?? '',
             'alt' => ($item['caption'] ?? '') !== '' ? $item['caption'] : 'A photograph from a Maithree centre.',
             'approvedAt' => $item['approvedAt'] ?? null,
+            'capturedAt' => $item['capturedAt'] ?? $item['submittedAt'] ?? null,
         ];
     }
     usort($public, function ($a, $b) {
@@ -340,6 +341,56 @@ function clean_caption(string $caption): string
         fail('The caption must be 200 characters or fewer.');
     }
     return $caption;
+}
+
+function clean_captured_at($value): string
+{
+    $value = trim((string) $value);
+    if ($value === '') {
+        return gmdate('c');
+    }
+    $time = strtotime($value);
+    if ($time === false) {
+        fail('The photograph date and time could not be read.');
+    }
+    if ($time > time() + 10 * 60) {
+        fail('The photograph date and time is in the future.');
+    }
+    return gmdate('c', $time);
+}
+
+function clean_coordinate($value, float $min, float $max, string $label): float
+{
+    if ($value === null || $value === '' || !is_numeric($value)) {
+        fail("Allow location access so the photograph can record {$label}.");
+    }
+    $number = (float) $value;
+    if ($number < $min || $number > $max) {
+        fail('The photograph location is not valid.');
+    }
+    return round($number, 6);
+}
+
+function clean_accuracy($value): ?float
+{
+    if ($value === null || $value === '' || !is_numeric($value)) {
+        return null;
+    }
+    $number = (float) $value;
+    if ($number < 0) {
+        return null;
+    }
+    return round($number, 1);
+}
+
+function photo_capture_fields(array $item): array
+{
+    return [
+        'capturedAt' => $item['capturedAt'] ?? $item['submittedAt'] ?? null,
+        'latitude' => isset($item['latitude']) ? (float) $item['latitude'] : null,
+        'longitude' => isset($item['longitude']) ? (float) $item['longitude'] : null,
+        'accuracy' => isset($item['accuracy']) ? (float) $item['accuracy'] : null,
+    ];
 }
 
 function mime_for_ext(string $ext): string

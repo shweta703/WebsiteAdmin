@@ -7,7 +7,7 @@ require_login();
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $items = [];
     foreach (live_items() as $item) {
-        $items[] = [
+        $items[] = array_merge([
             'id' => $item['id'],
             'username' => $item['username'] ?? '',
             'caption' => $item['caption'] ?? '',
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             'preview' => '/api/live-preview.php?id=' . rawurlencode((string) $item['id']),
             'width' => $item['width'] ?? null,
             'height' => $item['height'] ?? null,
-        ];
+        ], photo_capture_fields($item));
     }
     usort($items, function ($a, $b) {
         return strcmp((string) ($b['submittedAt'] ?? ''), (string) ($a['submittedAt'] ?? ''));
@@ -54,6 +54,13 @@ if ($index === null) {
 }
 
 $item = $items[$index];
+
+if ($action === 'caption') {
+    $item['caption'] = clean_caption((string) ($body['caption'] ?? ''));
+    $items[$index] = $item;
+    save_live_items($items);
+    reply(['ok' => true, 'caption' => $item['caption']]);
+}
 
 if ($action === 'approve') {
     $caption = isset($body['caption']) ? clean_caption((string) $body['caption']) : (string) ($item['caption'] ?? '');

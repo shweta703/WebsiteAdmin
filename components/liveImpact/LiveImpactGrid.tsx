@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useCalmMotion } from "@/lib/useCalmMotion";
 import { liveImpactIntro } from "@/content/liveImpact";
+import { formatPhotoWhen } from "@/lib/photoCapture";
 import { liveImpactApi, type LivePhoto } from "@/lib/userApi";
 import { Lightbox } from "@/components/Lightbox";
 import { fadeUp, still, viewportOnce } from "@/lib/motion";
@@ -64,8 +65,11 @@ export function LiveImpactGrid() {
                     loading="lazy"
                     className="aspect-square h-auto w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                   />
-                  {item.caption ? (
-                    <span className="block px-3 py-2 text-sm text-deep">{item.caption}</span>
+                  {item.caption || item.capturedAt ? (
+                    <span className="block px-3 py-2 text-sm text-deep">
+                      {item.caption ? <span className="block">{item.caption}</span> : null}
+                      {item.capturedAt ? <span className="mt-1 block text-xs text-slate-500">{formatPhotoWhen(item.capturedAt)}</span> : null}
+                    </span>
                   ) : null}
                 </button>
               </motion.li>
@@ -81,6 +85,7 @@ export function LiveImpactGrid() {
             width: item.width ?? undefined,
             height: item.height ?? undefined,
             caption: item.caption,
+            detail: item.capturedAt ? formatPhotoWhen(item.capturedAt) : undefined,
           }))}
           index={openIndex}
           onIndex={setOpenIndex}

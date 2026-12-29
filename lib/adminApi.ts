@@ -12,6 +12,10 @@ export type AdminLivePhoto = {
   status: "pending" | "approved" | "rejected";
   reason: string;
   submittedAt: string | null;
+  capturedAt: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  accuracy: number | null;
   preview: string;
 };
 
@@ -106,6 +110,8 @@ export const adminApi = {
     return request<UploadResult>("upload.php", { method: "POST", body });
   },
   livePhotos: () => request<{ items: AdminLivePhoto[]; pending: number }>("admin-live-impact.php"),
+  savePhotoCaption: (id: string, caption: string) =>
+    post<object>("admin-live-impact.php", { action: "caption", id, caption }),
   approvePhoto: (id: string, caption: string) =>
     post<object>("admin-live-impact.php", { action: "approve", id, caption }),
   rejectPhoto: (id: string, reason: string) =>
