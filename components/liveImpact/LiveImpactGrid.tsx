@@ -20,9 +20,9 @@ export function LiveImpactGrid() {
     liveImpactApi
       .approved()
       .then((data) => setItems(data.items))
-      .catch(() => {
+      .catch((err) => {
         setItems([]);
-        setError("Photographs could not be loaded just now. Please try again in a moment.");
+        setError(err instanceof Error ? err.message : "Photographs could not be loaded just now. Please try again in a moment.");
       });
   }, []);
 

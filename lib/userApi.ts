@@ -103,6 +103,45 @@ export const userApi = {
   },
 };
 
+function localPhotoOrigin() {
+  if (typeof window === "undefined") return "";
+  return window.location.port === "3000" ? "http://127.0.0.1:8080" : "";
+}
+
+function withPhotoOrigin(item: LivePhoto, origin: string): LivePhoto {
+  if (!origin || item.src.startsWith("http")) return item;
+  return { ...item, src: `${origin}${item.src}` };
+}
+
+async function readApprovedPhotos(url: string): Promise<LivePhoto[] | null> {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) return null;
+  const data = (await response.json()) as LivePhoto[] | { items?: LivePhoto[]; ok?: boolean };
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.items)) return data.items;
+  return null;
+}
+
 export const liveImpactApi = {
-  approved: () => request<{ items: LivePhoto[] }>("live-impact.php"),
+  approved: async () => {
+    const origin = localPhotoOrigin();
+    const stamp = Date.now();
+    const sources = [`${origin}/api/live-impact.php?v=${stamp}`, `${origin}/data/live-impact.json?v=${stamp}`];
+    let lastError: unknown = null;
+    for (const source of sources) {
+      try {
+        const items = await readApprovedPhotos(source);
+        if (items) return { items: items.map((item) => withPhotoOrigin(item, origin)) };
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (typeof window !== "undefined" && window.location.port === "3000") {
+      throw new ApiError(
+        "Approved photographs are on the PHP copy of the site. Open http://127.0.0.1:8080/live-impact/.",
+        0,
+      );
+    }
+    throw lastError instanceof Error ? lastError : new ApiError("Photographs could not be loaded just now.", 0);
+  },
 };

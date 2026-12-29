@@ -94,7 +94,10 @@ export function LiveImpactAdmin({
   return (
     <div className="space-y-6">
       <p className="text-sm text-slate-500">
-        Photographs sent by contributors wait here. Edit the caption, then approve the photograph to publish it on the Live Impact page.
+        Photographs sent by contributors wait here. Edit the caption, then approve the photograph to publish it on the Live Impact page.{" "}
+        <a className="font-semibold text-teal underline" href="/live-impact/" target="_blank" rel="noreferrer">
+          View Live Impact page
+        </a>
       </p>
       {items === null ? (
         <p className="flex items-center gap-2 text-slate-500">

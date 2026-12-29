@@ -29,6 +29,13 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
 
+/** Lets the local design preview on port 3000 read the public photo feed from PHP on port 8080. */
+$origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+if (preg_match('#^http://(localhost|127\\.0\\.0\\.1)(:\\d+)?$#', $origin) === 1) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Vary: Origin');
+}
+
 function reply(array $body, int $status = 200): void
 {
     http_response_code($status);
