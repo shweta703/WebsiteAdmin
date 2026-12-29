@@ -122,6 +122,11 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 px-4 pt-5 pb-5 text-center text-sm leading-snug text-white/80">
+        <p className="mb-2">
+          <Link href="/user" className="hover:text-sunshine hover:underline">
+            Contributor login
+          </Link>
+        </p>
         {copyrightLead}{" "}
         <a
           href={site.poweredByUrl}

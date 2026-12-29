@@ -6,7 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://maithree.org";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin/", "/user/", "/api/"] },
     sitemap: new URL("/sitemap.xml", siteUrl).toString(),
   };
 }

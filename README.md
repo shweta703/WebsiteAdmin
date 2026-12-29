@@ -28,7 +28,7 @@ The upload file is `maithree-hostinger.zip` in this project folder. Rebuild it a
 2. Upload `maithree-hostinger.zip` and extract it there.
 3. `index.html` and `.htaccess` must sit directly inside `public_html`. If extract creates an extra folder, move those files up one level.
 4. Replace Hostinger’s default `index.html` when asked.
-5. Open the domain. These addresses should load: `/`, `/about/`, `/program/`, `/gallery/`, `/our-team/`, `/aakruti/`, `/our-donor/`, `/donation/`, `/contact/`.
+5. Open the domain. These addresses should load: `/`, `/about/`, `/program/`, `/live-impact/`, `/gallery/`, `/our-team/`, `/aakruti/`, `/our-donor/`, `/donation/`, `/contact/`.
 
 The site is built for the domain root. `.htaccess` sends `/gallery-2` to `/gallery/` and shows the site’s own 404 page.
 
@@ -69,6 +69,14 @@ node -e "const c=require('crypto'),p=process.argv[1],s=c.randomBytes(16).toStrin
 ```
 
 After five wrong passwords from the same address, login is locked for 15 minutes.
+
+## Live Impact photos
+
+Staff and volunteers log in at `/user/` (for example `https://maithree.org/user/`). They can take a photo or choose one from the device. The photo stays private until an admin opens **Live Impact photos** in `/admin/` and approves it. Approved photos appear on `/live-impact/`, which is linked from the website header.
+
+The starting contributor login is username `user`. The starting password was handed over separately. After the first login, the contributor is asked to choose a new password. The admin can add more contributor logins, reset a password, or remove a login from **Contributor logins** in the admin panel.
+
+If the starting contributor password is lost and no other contributor exists, delete `public_html/api/private/users.json` in Hostinger File Manager. The starting login then works again.
 
 ## Edit the words
 

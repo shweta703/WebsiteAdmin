@@ -18,6 +18,7 @@ import * as donors from "@/content/donors";
 import * as donation from "@/content/donation";
 import * as contact from "@/content/contact";
 import * as impactReport from "@/content/impactReport";
+import * as liveImpact from "@/content/liveImpact";
 
 export type ContentSection = {
   key: string;
@@ -164,12 +165,27 @@ export const contentPages: ContentPage[] = [
     ],
   },
   {
+    id: "liveImpact",
+    label: "Live Impact page",
+    path: "/live-impact/",
+    sections: [section("liveImpactIntro", "Page header and empty message", liveImpact.liveImpactIntro)],
+  },
+  {
     id: "impactReport",
     label: "Impact Report popup",
     path: "/",
     sections: [section("impactReport", "Impact Report popup", impactReport.impactReport)],
   },
 ];
+
+export function ensureLiveImpactNav() {
+  const exists = home.nav.some((item) => item.href === "/live-impact" || item.label === "Live Impact");
+  if (exists) return;
+  const contactIndex = home.nav.findIndex((item) => item.label === "Contact");
+  const item = { label: "Live Impact", href: "/live-impact" };
+  if (contactIndex >= 0) home.nav.splice(contactIndex, 0, item);
+  else home.nav.push(item);
+}
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -251,5 +267,6 @@ export function applyContent(saved: unknown): boolean {
       replaceInPlace(item.value, stripScriptUrls(clone(merged[page.id][item.key])));
     }
   }
+  ensureLiveImpactNav();
   return true;
 }

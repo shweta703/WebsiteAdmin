@@ -23,6 +23,8 @@ import {
   type ContentSnapshot,
 } from "@/lib/contentRegistry";
 import { EditorContext, ENUM_KEYS, FieldEditor, type EnumOption, type Json } from "@/components/admin/FieldEditor";
+import { LiveImpactAdmin } from "@/components/admin/LiveImpactAdmin";
+import { ContributorsAdmin } from "@/components/admin/ContributorsAdmin";
 
 type Toast = { kind: "success" | "error"; message: string };
 
@@ -121,6 +123,15 @@ function LoginScreen({ onLoggedIn, notice }: { onLoggedIn: (session: SessionInfo
         <img src="/images/logo.png" alt="Maithree" className="mx-auto h-16 w-auto" />
         <h1 className="mt-4 text-center font-heading text-2xl font-bold text-deep">Admin login</h1>
         <p className="mt-1 text-center text-sm text-slate-500">Edit the content of the Maithree website.</p>
+        {typeof window !== "undefined" && window.location.port === "3000" ? (
+          <p className="mt-4 rounded-lg bg-butter px-3 py-2 text-sm text-deep">
+            This preview cannot log in. Use{" "}
+            <a className="font-semibold text-teal underline" href="http://127.0.0.1:8080/admin/">
+              http://127.0.0.1:8080/admin/
+            </a>
+            .
+          </p>
+        ) : null}
 
         <div className="mt-6 space-y-4">
           <div className="space-y-1.5">
@@ -377,6 +388,8 @@ export function AdminApp() {
   const [savedJson, setSavedJson] = useState("");
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [pageId, setPageId] = useState(contentPages[0].id);
+  const [pendingPhotos, setPendingPhotos] = useState(0);
+  const specialView = pageId === "live-queue" || pageId === "contributors";
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [modal, setModal] = useState<"history" | "password" | null>(null);
@@ -433,6 +446,14 @@ export function AdminApp() {
   }, [dirty]);
 
   const page = contentPages.find((item) => item.id === pageId) ?? contentPages[0];
+
+  useEffect(() => {
+    if (!session?.authenticated) return;
+    adminApi
+      .livePhotos()
+      .then((data) => setPendingPhotos(data.pending))
+      .catch(() => setPendingPhotos(0));
+  }, [session?.authenticated, pageId]);
 
   const editorContext = useMemo(
     () => ({
@@ -524,13 +545,17 @@ export function AdminApp() {
               )}
             </p>
           </div>
-          <button type="button" onClick={discard} disabled={!dirty || saving} className={secondaryButton}>
-            Discard
-          </button>
-          <button type="button" onClick={save} disabled={!dirty || saving} className={primaryButton}>
-            {saving ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Save aria-hidden="true" className="h-4 w-4" />}
-            Save &amp; publish
-          </button>
+          {specialView ? null : (
+            <>
+              <button type="button" onClick={discard} disabled={!dirty || saving} className={secondaryButton}>
+                Discard
+              </button>
+              <button type="button" onClick={save} disabled={!dirty || saving} className={primaryButton}>
+                {saving ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Save aria-hidden="true" className="h-4 w-4" />}
+                Save &amp; publish
+              </button>
+            </>
+          )}
           <div className="flex items-center gap-1 border-l border-slate-200 pl-3">
             <button type="button" onClick={() => setModal("history")} className={`${secondaryButton} px-3`} title="History">
               <History aria-hidden="true" className="h-4 w-4" />
@@ -584,38 +609,87 @@ export function AdminApp() {
                 </li>
               );
             })}
+            <li className="shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setPageId("live-queue");
+                  window.scrollTo({ top: 0 });
+                }}
+                aria-current={pageId === "live-queue" ? "page" : undefined}
+                className={`flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-semibold ${
+                  pageId === "live-queue" ? "bg-teal text-white" : "text-deep hover:bg-white"
+                }`}
+              >
+                Live Impact photos
+                {pendingPhotos > 0 ? (
+                  <span className={`rounded-full px-2 py-0.5 text-xs ${pageId === "live-queue" ? "bg-white/20" : "bg-sunshine text-deep"}`}>
+                    {pendingPhotos}
+                  </span>
+                ) : null}
+              </button>
+            </li>
+            <li className="shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setPageId("contributors");
+                  window.scrollTo({ top: 0 });
+                }}
+                aria-current={pageId === "contributors" ? "page" : undefined}
+                className={`flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-semibold ${
+                  pageId === "contributors" ? "bg-teal text-white" : "text-deep hover:bg-white"
+                }`}
+              >
+                Contributor logins
+              </button>
+            </li>
           </ul>
         </nav>
 
         <main className="min-w-0 flex-1 space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h1 className="font-heading text-2xl font-bold">{page.label}</h1>
-              <p className="text-sm text-slate-500">Open a section, make your changes, then press Save &amp; publish.</p>
-            </div>
-            <a href={page.path} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
-              View this page <ExternalLink aria-hidden="true" className="h-4 w-4" />
-            </a>
-          </div>
-
-          {content && saved ? (
-            <EditorContext.Provider value={editorContext}>
-              {page.sections.map((section, index) => (
-                <SectionCard
-                  key={`${page.id}-${section.key}`}
-                  label={section.label}
-                  value={content[page.id][section.key]}
-                  defaultValue={defaults[page.id][section.key]}
-                  savedValue={saved[page.id][section.key]}
-                  startOpen={index === 0}
-                  onChange={(value) => updateSection(section.key, value)}
-                />
-              ))}
-            </EditorContext.Provider>
+          {pageId === "live-queue" ? (
+            <>
+              <h1 className="font-heading text-2xl font-bold">Live Impact photos</h1>
+              <LiveImpactAdmin onToast={showToast} onPending={setPendingPhotos} />
+            </>
+          ) : pageId === "contributors" ? (
+            <>
+              <h1 className="font-heading text-2xl font-bold">Contributor logins</h1>
+              <ContributorsAdmin onToast={showToast} />
+            </>
           ) : (
-            <p className="flex items-center gap-2 text-slate-500">
-              <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" /> Loading content…
-            </p>
+            <>
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h1 className="font-heading text-2xl font-bold">{page.label}</h1>
+                  <p className="text-sm text-slate-500">Open a section, make your changes, then press Save &amp; publish.</p>
+                </div>
+                <a href={page.path} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+                  View this page <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
+
+              {content && saved ? (
+                <EditorContext.Provider value={editorContext}>
+                  {page.sections.map((section, index) => (
+                    <SectionCard
+                      key={`${page.id}-${section.key}`}
+                      label={section.label}
+                      value={content[page.id][section.key]}
+                      defaultValue={defaults[page.id][section.key]}
+                      savedValue={saved[page.id][section.key]}
+                      startOpen={index === 0}
+                      onChange={(value) => updateSection(section.key, value)}
+                    />
+                  ))}
+                </EditorContext.Provider>
+              ) : (
+                <p className="flex items-center gap-2 text-slate-500">
+                  <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" /> Loading content…
+                </p>
+              )}
+            </>
           )}
         </main>
       </div>

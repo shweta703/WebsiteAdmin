@@ -64,6 +64,7 @@ export const nav: NavItem[] = [
       },
     ],
   },
+  { label: "Live Impact", href: "/live-impact" },
   {
     label: "Aakruti",
     href: linkHref(siteLinks.aakruti),

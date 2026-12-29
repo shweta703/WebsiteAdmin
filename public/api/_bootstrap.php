@@ -18,6 +18,11 @@ define('CONTENT_FILE', DATA_DIR . '/content.json');
 define('UPLOAD_DIR', SITE_ROOT . '/uploads');
 define('ADMIN_FILE', PRIVATE_DIR . '/admin.json');
 define('ATTEMPTS_FILE', PRIVATE_DIR . '/login-attempts.json');
+define('USERS_FILE', PRIVATE_DIR . '/users.json');
+define('USER_ATTEMPTS_FILE', PRIVATE_DIR . '/user-login-attempts.json');
+define('LIVE_STORE_FILE', PRIVATE_DIR . '/live-impact.json');
+define('PENDING_DIR', PRIVATE_DIR . '/live-pending');
+define('PUBLIC_LIVE_FILE', DATA_DIR . '/live-impact.json');
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -194,4 +199,157 @@ function session_payload(): array
 function client_key(): string
 {
     return hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
+
+function start_user_session(): void
+{
+    global $CONFIG;
+    session_name('MAITHREE_USER');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => is_https(),
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+
+    $now = time();
+    if (!empty($_SESSION['user']) && ($now - ($_SESSION['last_seen'] ?? 0)) > $CONFIG['session_idle_seconds']) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+    $_SESSION['last_seen'] = $now;
+
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+}
+
+function is_user_logged_in(): bool
+{
+    return !empty($_SESSION['user']);
+}
+
+function require_user_login(): void
+{
+    if (!is_user_logged_in()) {
+        fail('Please log in again.', 401);
+    }
+}
+
+function default_users(): array
+{
+    global $CONFIG;
+    return [[
+        'id' => 'user-1',
+        'username' => $CONFIG['user_username'],
+        'password_hash' => $CONFIG['user_initial_password_hash'],
+        'initial' => true,
+    ]];
+}
+
+function users_list(): array
+{
+    $saved = read_json_file(USERS_FILE, null);
+    if (is_array($saved) && isset($saved['users']) && is_array($saved['users'])) {
+        return $saved['users'];
+    }
+    return default_users();
+}
+
+function save_users(array $users): void
+{
+    protect_private_dir();
+    write_file_atomic(USERS_FILE, json_encode(['users' => array_values($users)], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function find_user(string $username): ?array
+{
+    foreach (users_list() as $user) {
+        if (hash_equals(strtolower((string) ($user['username'] ?? '')), strtolower($username))) {
+            return $user;
+        }
+    }
+    return null;
+}
+
+function find_user_by_id(string $id): ?array
+{
+    foreach (users_list() as $user) {
+        if (($user['id'] ?? '') === $id) {
+            return $user;
+        }
+    }
+    return null;
+}
+
+function user_session_payload(): array
+{
+    $user = is_user_logged_in() ? find_user((string) $_SESSION['user']) : null;
+    return [
+        'ok' => true,
+        'authenticated' => is_user_logged_in() && $user !== null,
+        'username' => $user['username'] ?? null,
+        'csrf' => $_SESSION['csrf'],
+        'mustChangePassword' => $user !== null && !empty($user['initial']),
+    ];
+}
+
+function live_items(): array
+{
+    $saved = read_json_file(LIVE_STORE_FILE, []);
+    return is_array($saved) ? $saved : [];
+}
+
+function save_live_items(array $items): void
+{
+    protect_private_dir();
+    write_file_atomic(LIVE_STORE_FILE, json_encode(array_values($items), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    publish_approved_live($items);
+}
+
+function publish_approved_live(array $items): void
+{
+    $public = [];
+    foreach ($items as $item) {
+        if (($item['status'] ?? '') !== 'approved') {
+            continue;
+        }
+        $public[] = [
+            'id' => $item['id'],
+            'src' => $item['src'],
+            'width' => $item['width'],
+            'height' => $item['height'],
+            'caption' => $item['caption'] ?? '',
+            'alt' => ($item['caption'] ?? '') !== '' ? $item['caption'] : 'A photograph from a Maithree centre.',
+            'approvedAt' => $item['approvedAt'] ?? null,
+        ];
+    }
+    usort($public, function ($a, $b) {
+        return strcmp((string) ($b['approvedAt'] ?? ''), (string) ($a['approvedAt'] ?? ''));
+    });
+    write_file_atomic(PUBLIC_LIVE_FILE, json_encode($public, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+}
+
+function clean_caption(string $caption): string
+{
+    $caption = trim(preg_replace('/\s+/', ' ', $caption) ?? '');
+    if (strlen($caption) > 200) {
+        fail('The caption must be 200 characters or fewer.');
+    }
+    return $caption;
+}
+
+function mime_for_ext(string $ext): string
+{
+    return [
+        'jpg' => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'webp' => 'image/webp',
+        'gif' => 'image/gif',
+        'avif' => 'image/avif',
+    ][$ext] ?? 'application/octet-stream';
 }

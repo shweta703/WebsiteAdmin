@@ -1,5 +1,26 @@
 /** Client for the PHP admin API in public/api. */
 
+export type AdminLivePhoto = {
+  id: string;
+  src: string | null;
+  width: number | null;
+  height: number | null;
+  caption: string;
+  alt?: string;
+  approvedAt: string | null;
+  username: string;
+  status: "pending" | "approved" | "rejected";
+  reason: string;
+  submittedAt: string | null;
+  preview: string;
+};
+
+export type Contributor = {
+  id: string;
+  username: string;
+  initial: boolean;
+};
+
 export type SessionInfo = {
   authenticated: boolean;
   username: string | null;
@@ -29,7 +50,7 @@ export class ApiError extends Error {
 }
 
 const NO_PHP_MESSAGE =
-  "The admin server did not answer. The admin panel runs on PHP, which Hostinger provides. It cannot log in while the site is running with `npm run dev`.";
+  "Login needs the PHP copy of the site. Open http://127.0.0.1:8080/admin/ instead of localhost:3000. Port 3000 is the design preview and cannot log anyone in.";
 
 let csrfToken = "";
 
@@ -84,4 +105,16 @@ export const adminApi = {
     body.append("file", file);
     return request<UploadResult>("upload.php", { method: "POST", body });
   },
+  livePhotos: () => request<{ items: AdminLivePhoto[]; pending: number }>("admin-live-impact.php"),
+  approvePhoto: (id: string, caption: string) =>
+    post<object>("admin-live-impact.php", { action: "approve", id, caption }),
+  rejectPhoto: (id: string, reason: string) =>
+    post<object>("admin-live-impact.php", { action: "reject", id, reason }),
+  unpublishPhoto: (id: string) => post<object>("admin-live-impact.php", { action: "unpublish", id }),
+  contributors: () => request<{ users: Contributor[] }>("admin-users.php"),
+  createContributor: (username: string, password: string) =>
+    post<{ users: Contributor[] }>("admin-users.php", { action: "create", username, password }),
+  resetContributor: (id: string, password: string) =>
+    post<{ users: Contributor[] }>("admin-users.php", { action: "reset", id, password }),
+  deleteContributor: (id: string) => post<{ users: Contributor[] }>("admin-users.php", { action: "delete", id }),
 };

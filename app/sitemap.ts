@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://maithree.org";
 
-const paths = ["/", "/about/", "/program/", "/aakruti/", "/gallery/", "/our-team/", "/our-donor/", "/donation/", "/contact/"];
+const paths = ["/", "/about/", "/program/", "/live-impact/", "/aakruti/", "/gallery/", "/our-team/", "/our-donor/", "/donation/", "/contact/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({

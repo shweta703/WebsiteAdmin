@@ -15,6 +15,10 @@ return [
     'username' => 'admin',
     'initial_password_hash' => 'pbkdf2_sha256$200000$73835e341f9ae319ede8c946375e2436$589832f236bf1ebdf16912c42c336c89512acd987c2cd4fbf3ea1bc44b7c7c2e',
 
+    /** Starting contributor account for Live Impact photos. */
+    'user_username' => 'user',
+    'user_initial_password_hash' => 'pbkdf2_sha256$200000$8066ef5662377b50b001d9dd893b63a8$f2bfc8a067b343df1738d8f4d0a609f35e5666664d06f91b210bae26ec4e7d18',
+
     /** Sign out after this many seconds without activity. */
     'session_idle_seconds' => 2 * 60 * 60,
 

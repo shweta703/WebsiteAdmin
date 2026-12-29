@@ -6,7 +6,7 @@ import { MotionConfig } from "framer-motion";
 import { loadLiveContent } from "@/lib/liveContent";
 
 export function isAdminPath(pathname: string | null) {
-  return Boolean(pathname?.startsWith("/admin"));
+  return Boolean(pathname?.startsWith("/admin") || pathname?.startsWith("/user"));
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -32,7 +32,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Hides the public header, footer and popups on the admin panel. */
+/** Hides the public header, footer and popups on the admin and contributor panels. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (isAdminPath(pathname)) return null;
